@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumia – Trang Sức Cao Cấp</title>
+  <link rel="stylesheet" href="styles/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     PHẦN 1: HEADER – BANNER & MENU
+═══════════════════════════════════════════════ -->
+<header class="site-header" id="top">
+
+  <div class="topbar">
+    <span><i class="fa fa-phone"></i> Hotline: 0901 234 567</span>
+    <span><i class="fa fa-envelope"></i> Lumia@jewelry.vn</span>
+    <span><i class="fa fa-map-marker-alt"></i> 123 Đồng Khởi, Q.1, TP.HCM</span>
+  </div>
+
+  <div class="header-main">
+    
+    <a href="#top" class="logo-link">
+      <img src="images/logowebtrangsuc.png" alt="Lumia Logo" class="logo-img" />
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li class="dropdown">
+          <a href="bst.html">Bộ Sưu Tập <i class="fa fa-chevron-down fa-xs"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#" class="nav-cat-link" data-cat="nhan"><i class="fa fa-gem"></i> Nhẫn Kim Cương</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="vong"><i class="fa fa-circle-notch"></i> Vòng & Lắc Tay</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="day-chuyen"><i class="fa fa-link"></i> Dây Chuyền</a></li>
+            <li><a href="#" class="nav-cat-link" data-cat="bong-tai"><i class="fa fa-certificate"></i> Bông Tai</a></li>
+          </ul>
+        </li>
+        <li><a href="sanpham.html">Tất Cả Sản Phẩm</a></li>
+        <li><a href="dathang.html">Đặt Hàng</a></li>
+        <li><a href="https://www.pnj.com.vn" target="_blank" rel="noopener">PNJ <i class="fa fa-external-link-alt fa-xs"></i></a></li>
+        <li><a href="https://www.doji.vn" target="_blank" rel="noopener">DOJI <i class="fa fa-external-link-alt fa-xs"></i></a></li>
+      </ul>
+    </nav>
+
+    <div class="header-icons">
+      <a href="#" title="Tìm kiếm" id="headerSearchIcon"><i class="fa fa-search"></i></a>
+      <a href="#" title="Yêu thích" id="wishlistToggleBtn"><i class="fa fa-heart"></i><span class="badge" id="wishlistBadge" style="display:none;">0</span></a>
+      <a href="#" title="Giỏ hàng" id="cartToggleBtn"><i class="fa fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></a>
+      <button class="btn-register-header" id="openRegisterModal" title="Đăng Ký Tài Khoản">
+        <i class="fa fa-user-plus"></i><span>Đăng Ký</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════
+     CHECKOUT PAGE — Trang Đặt Hàng
+══════════════════════════════════════════════════ -->
+
+
+<!-- Hero -->
+<div class="checkout-hero">
+  <span class="section-eyebrow">Thanh Toán An Toàn</span>
+  <h1>Xác Nhận Đặt Hàng</h1>
+  <p>Hoàn tất đơn hàng của bạn trong vài bước đơn giản</p>
+</div>
+
+<section class="checkout-page">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+
+    <!-- Breadcrumb Steps -->
+    <div class="checkout-breadcrumb">
+      <div class="crumb-step done">
+        <div class="crumb-num"><i class="fa fa-shopping-bag"></i></div>
+        <span class="crumb-label">Giỏ Hàng</span>
+      </div>
+      <div class="crumb-step active">
+        <div class="crumb-num">2</div>
+        <span class="crumb-label">Thông Tin</span>
+      </div>
+      <div class="crumb-step">
+        <div class="crumb-num">3</div>
+        <span class="crumb-label">Xác Nhận</span>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+
+      <!-- LEFT COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:24px;">
+
+        <!-- Sản phẩm đặt hàng -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-gem"></i></div>
+            <h3>Sản Phẩm Đặt Hàng</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-cart-items" id="coCartItems">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Thông tin giao hàng -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-user"></i></div>
+            <h3>Thông Tin Người Nhận</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-form-row">
+              <div class="co-form-group">
+                <label>Họ và Tên <span class="req">*</span></label>
+                <input class="co-input" id="co-name" type="text" placeholder="Nguyễn Thị Lan" required />
+              </div>
+              <div class="co-form-group">
+                <label>Số Điện Thoại <span class="req">*</span></label>
+                <input class="co-input" id="co-phone" type="tel" placeholder="0901 234 567" required />
+              </div>
+            </div>
+            <div class="co-form-row">
+              <div class="co-form-group">
+                <label>Email <span class="req">*</span></label>
+                <input class="co-input" id="co-email" type="email" placeholder="example@email.com" required />
+              </div>
+              <div class="co-form-group">
+                <label>Tỉnh / Thành Phố</label>
+                <select class="co-input" id="co-city">
+                  <option value="">-- Chọn thành phố --</option>
+                  <option value="hcm" selected>TP. Hồ Chí Minh</option>
+                  <option value="hn">Hà Nội</option>
+                  <option value="dn">Đà Nẵng</option>
+                  <option value="ct">Cần Thơ</option>
+                  <option value="other">Tỉnh / Thành Khác</option>
+                </select>
+              </div>
+            </div>
+            <div class="co-form-row" style="grid-template-columns:1fr;">
+              <div class="co-form-group full">
+                <label>Địa Chỉ Giao Hàng</label>
+                <input class="co-input" id="co-address" type="text" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." />
+              </div>
+            </div>
+            <div class="co-form-row" style="grid-template-columns:1fr;">
+              <div class="co-form-group full">
+                <label>Ghi Chú Đặc Biệt</label>
+                <textarea class="co-input" id="co-note" placeholder="Giao hàng giờ hành chính, gọi trước khi giao, dịp kỷ niệm 10 năm..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phương thức vận chuyển -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-truck"></i></div>
+            <h3>Phương Thức Vận Chuyển</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-delivery-opts">
+              <label class="co-delivery-opt selected" id="del-standard">
+                <input type="radio" name="delivery" value="standard" checked />
+                <div class="co-delivery-radio"></div>
+                <div class="co-delivery-text">
+                  <strong>Giao Hàng Tiêu Chuẩn</strong>
+                  <span>2–3 ngày làm việc · Nội thành TP.HCM</span>
+                </div>
+                <span class="co-delivery-tag">Miễn phí</span>
+              </label>
+              <label class="co-delivery-opt" id="del-express">
+                <input type="radio" name="delivery" value="express" />
+                <div class="co-delivery-radio"></div>
+                <div class="co-delivery-text">
+                  <strong>Giao Hàng Nhanh</strong>
+                  <span>Trong ngày · Chỉ nội thành</span>
+                </div>
+                <span class="co-delivery-tag">+50.000₫</span>
+              </label>
+              <label class="co-delivery-opt" id="del-pickup">
+                <input type="radio" name="delivery" value="pickup" />
+                <div class="co-delivery-radio"></div>
+                <div class="co-delivery-text">
+                  <strong>Nhận Tại Cửa Hàng</strong>
+                  <span>123 Đồng Khởi, Q.1 · T2–CN 9:00–21:00</span>
+                </div>
+                <span class="co-delivery-tag">Miễn phí</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phương thức thanh toán -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-credit-card"></i></div>
+            <h3>Phương Thức Thanh Toán</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-payment-opts">
+              <label class="co-pay-opt selected" id="pay-cod">
+                <input type="radio" name="payment" value="cod" checked />
+                <i class="fa fa-money-bill-wave co-pay-icon"></i>
+                <span class="co-pay-label">Tiền Mặt</span>
+                <span class="co-pay-desc">Thanh toán khi nhận</span>
+              </label>
+              <label class="co-pay-opt" id="pay-transfer">
+                <input type="radio" name="payment" value="transfer" />
+                <i class="fa fa-university co-pay-icon"></i>
+                <span class="co-pay-label">Chuyển Khoản</span>
+                <span class="co-pay-desc">Vietcombank / Techcombank</span>
+              </label>
+              <label class="co-pay-opt" id="pay-momo">
+                <input type="radio" name="payment" value="momo" />
+                <i class="fa fa-mobile-alt co-pay-icon"></i>
+                <span class="co-pay-label">Ví MoMo</span>
+                <span class="co-pay-desc">Thanh toán điện tử</span>
+              </label>
+              <label class="co-pay-opt" id="pay-card">
+                <input type="radio" name="payment" value="card" />
+                <i class="fa fa-credit-card co-pay-icon"></i>
+                <span class="co-pay-label">Thẻ Tín Dụng</span>
+                <span class="co-pay-desc">Visa / Mastercard</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dịch vụ bổ sung -->
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-gift"></i></div>
+            <h3>Dịch Vụ Bổ Sung</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-services">
+              <label class="co-service-chk" data-price="0">
+                <input type="checkbox" value="khac-ten" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Khắc tên / Chữ ký <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">Miễn phí</em></span>
+              </label>
+              <label class="co-service-chk" data-price="0">
+                <input type="checkbox" value="hop-qua" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Hộp quà cao cấp <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">Miễn phí</em></span>
+              </label>
+              <label class="co-service-chk" data-price="50000">
+                <input type="checkbox" value="thiep" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Thiệp chúc mừng <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">+50.000₫</em></span>
+              </label>
+              <label class="co-service-chk" data-price="200000">
+                <input type="checkbox" value="bao-hiem" />
+                <span class="co-check-box"><i class="fa fa-check"></i></span>
+                <span>Bảo hiểm trang sức <em style="color:#b8956a;font-style:normal;font-size:0.7em;display:block;">+200.000₫</em></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end LEFT -->
+
+      <!-- RIGHT: Summary -->
+      <div class="co-summary">
+        <div class="checkout-panel">
+          <div class="panel-head">
+            <div class="panel-head-icon"><i class="fa fa-receipt"></i></div>
+            <h3>Tóm Tắt Đơn Hàng</h3>
+          </div>
+          <div class="panel-body">
+            <div class="co-summary-items" id="coSummaryItems">
+              <!-- Filled by JS -->
+            </div>
+
+            <div class="co-coupon">
+              <input type="text" id="co-coupon" placeholder="Mã giảm giá..." />
+              <button onclick="applyCoupon()">Áp Dụng</button>
+            </div>
+
+            <div class="co-price-breakdown">
+              <div class="co-price-row">
+                <span>Tạm tính</span>
+                <span id="co-subtotal">0₫</span>
+              </div>
+              <div class="co-price-row">
+                <span>Phí vận chuyển</span>
+                <span id="co-shipping" class="co-free">Miễn phí</span>
+              </div>
+              <div class="co-price-row" id="co-discount-row" style="display:none;">
+                <span>Giảm giá</span>
+                <span id="co-discount-amt" class="co-discount"></span>
+              </div>
+              <div class="co-price-row" id="co-service-row" style="display:none;">
+                <span>Dịch vụ bổ sung</span>
+                <span id="co-service-amt"></span>
+              </div>
+              <div class="co-price-row total">
+                <span>Tổng Cộng</span>
+                <span class="co-total-amt" id="co-total">0₫</span>
+              </div>
+            </div>
+
+            <button class="co-submit" id="coSubmitBtn" onclick="submitCheckout()">
+              <i class="fa fa-lock"></i>
+              Đặt Hàng Ngay
+            </button>
+            <div class="co-guarantee">
+              <i class="fa fa-shield-alt"></i>
+              Thanh toán an toàn · Mã hóa SSL
+            </div>
+
+            <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border,#e8dfd0);">
+              <p class="co-section-label">Cam kết Lumia</p>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--text-light,#888);">
+                  <i class="fa fa-undo" style="color:var(--gold,#c8a96e);width:14px;"></i>
+                  Đổi trả trong 30 ngày
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--text-light,#888);">
+                  <i class="fa fa-certificate" style="color:var(--gold,#c8a96e);width:14px;"></i>
+                  Chứng nhận GIA đi kèm
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--text-light,#888);">
+                  <i class="fa fa-sparkles fa-star" style="color:var(--gold,#c8a96e);width:14px;"></i>
+                  Làm bóng miễn phí trọn đời
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- end RIGHT -->
+
+    </div><!-- end grid -->
+  </div>
+</section>
+
+<!-- Success Modal -->
+<div class="co-success-modal" id="coSuccessModal">
+  <div class="co-success-box">
+    <div class="co-success-gem"><i class="fa fa-gem"></i></div>
+    <h3>Đặt Hàng Thành Công!</h3>
+    <p>Cảm ơn <strong id="coSuccessName">bạn</strong> đã tin tưởng Lumia.<br/>
+    Chúng tôi sẽ liên hệ qua <strong id="coSuccessPhone"></strong> trong vòng 2 giờ làm việc để xác nhận đơn hàng.</p>
+    <div class="co-success-order-id" id="coOrderId">ORD-LM-000000</div>
+    <a href="index.html" class="btn-gold" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;">
+      <i class="fa fa-home"></i> Về Trang Chủ
+    </a>
+  </div>
+</div>
+
+<script src="scripts/checkout.js"></script>
+
+<!-- ═══════════════════════════════════════════════
+     PHẦN 3: FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <!-- Brand -->
+      <div class="footer-col brand-col">
+        <img src="images/logowebtrangsuc.png" alt="Lumia Logo" class="footer-logo" />
+        <p class="footer-tagline">Chế tác vẻ đẹp, lưu giữ ký ức — Lumia đồng hành cùng mọi khoảnh khắc đặc biệt trong cuộc đời bạn.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://tiktok.com" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-col">
+        <h4>Danh Mục</h4>
+        <ul>
+          <li><a href="#" class="nav-cat-link" data-cat="nhan">Nhẫn Kim Cương</a></li>
+          <li><a href="#" class="nav-cat-link" data-cat="vong">Vòng & Lắc Tay</a></li>
+          <li><a href="#" class="nav-cat-link" data-cat="day-chuyen">Dây Chuyền</a></li>
+          <li><a href="#" class="nav-cat-link" data-cat="bong-tai">Bông Tai</a></li>
+          <li><a href="bst.html">Bộ Sưu Tập Mới</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hỗ Trợ</h4>
+        <ul>
+          <li><a href="#contact-form">Đặt Hàng Riêng</a></li>
+          <li><a href="#">Chính Sách Đổi Trả</a></li>
+          <li><a href="#">Hướng Dẫn Cỡ Nhẫn</a></li>
+          <li><a href="#">Chứng Chỉ Đá Quý</a></li>
+          <li><a href="https://www.gia.edu" target="_blank" rel="noopener">GIA International ↗</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact & Info -->
+      <div class="footer-col contact-col">
+        <h4>Thông Tin Liên Hệ</h4>
+        <address>
+          <p><i class="fa fa-map-marker-alt"></i> <strong>Cửa hàng:</strong> 123 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</p>
+          <p><i class="fa fa-phone"></i> <strong>Hotline:</strong> <a href="tel:0901234567">0901 234 567</a></p>
+          <p><i class="fa fa-envelope"></i> <strong>Email:</strong> <a href="mailto:Lumia@jewelry.vn">Lumia@jewelry.vn</a></p>
+          
+        </address>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Developer Credit Bar -->
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <div class="dev-info">
+        <div class="dev-card">
+          <i class="fa fa-user-circle"></i>
+          <div>
+            <strong>Sinh viên thực hiện:</strong> Nguyễn Thị Ngọc Tuyết
+          </div>
+        </div>
+        <div class="dev-card">
+          <i class="fa fa-graduation-cap"></i>
+          <div>
+            <strong>Lớp:</strong> CD25TKDH
+          </div>
+        </div>
+        <div class="dev-card">
+          <i class="fa fa-university"></i>
+          <div>
+            <strong>Trường:</strong> Cao Đẳng Kỹ Thuật Công Nghệ BR-VT
+          </div>
+        </div>
+      </div>
+      <p class="copyright">© 2025 Lumia Fine Jewellery. All rights reserved. | Bài tập môn Thiết Kế Web</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top button -->
+<button class="scroll-top" id="scrollTop" title="Lên đầu trang">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- Modal Overlay -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-icon"><i class="fa fa-check-circle"></i></div>
+    <h3>Đặt Hàng Thành Công!</h3>
+    <p>Cảm ơn <strong id="modalName">bạn</strong>! Chúng tôi đã nhận được yêu cầu của bạn và sẽ liên hệ qua số <strong id="modalPhone"></strong> trong vòng 2 giờ làm việc.</p>
+    <button class="btn-gold" id="modalCloseBtn">Tuyệt Vời!</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     WISHLIST SIDEBAR DRAWER
+═══════════════════════════════════════════════ -->
+<div class="wishlist-sidebar-overlay" id="wishlistOverlay"></div>
+<div class="wishlist-sidebar" id="wishlistSidebar">
+  <div class="wishlist-sidebar-header">
+    <h3>Sản Phẩm Yêu Thích</h3>
+    <button class="wishlist-sidebar-close" id="wishlistClose">✕</button>
+  </div>
+  
+  <div class="wishlist-sidebar-items" id="wishlistItemsContainer">
+    <!-- Load dynamically by JS -->
+  </div>
+  
+  <div class="wishlist-sidebar-footer">
+    <button class="btn-gold" id="wishlistAddAllToCart">Thêm tất cả vào giỏ</button>
+    <button class="btn-outline btn-continue" id="wishlistContinue">Tiếp tục mua sắm</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     GIỎ HÀNG SIDEBAR DRAWER
+═══════════════════════════════════════════════ -->
+<div class="cart-sidebar-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar-header">
+    <h3>Giỏ Hàng Của Bạn</h3>
+    <button class="cart-sidebar-close" id="cartClose">✕</button>
+  </div>
+  
+  <div class="cart-sidebar-items" id="cartItemsContainer">
+    <!-- Các sản phẩm trong giỏ hàng sẽ được load tự động bằng JS -->
+  </div>
+  
+  <div class="cart-sidebar-footer">
+    <div class="cart-total">
+      <span>Tạm tính:</span>
+      <strong id="cartSubtotal">0₫</strong>
+    </div>
+    <div class="cart-actions">
+      <a href="dathang.html" class="btn-gold btn-checkout">Tiến Hành Đặt Hàng</a>
+      <button class="btn-outline btn-continue" id="cartContinue">Tiếp Tục Mua Sắm</button>
+    </div>
+  </div>
+</div>
+
+<button id="chatbot-toggle" title="Trợ lý Lumia">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 26px; height: 26px;">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</button>
+
+<div id="chatbot-container">
+    <div id="chatbot-header">
+        DỊCH VỤ KHÁCH HÀNG
+        <span id="close-chat">✖</span>
+    </div>
+
+    <div id="chat-window">
+        <div class="message bot-message">
+            Kính chào quý khách! Tôi có thể giúp gì cho bạn hôm nay? Vui lòng chọn câu hỏi bên dưới hoặc nhập nội dung bạn cần hỗ trợ.
+        </div>
+    </div>
+
+    <div id="quick-replies">
+        </div>
+
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn...">
+        <button id="send-btn">Gửi</button>
+    </div>
+</div>
+
+<script src="scripts/chatbot.js"></script>
+<script src="scripts/script.js"></script>
+
+
+
+<!-- Register Modal -->
+<div class="reg-modal-overlay" id="registerModal">
+  <div class="reg-modal">
+    <div class="reg-modal-header">
+      <button class="reg-close" id="regClose"><i class="fa fa-times"></i></button>
+      <div class="reg-modal-gem"><i class="fa fa-gem"></i></div>
+      <h2>Thành Viên Lumia</h2>
+      <p>Trải nghiệm đặc quyền dành riêng cho hội viên</p>
+    </div>
+    <div class="reg-modal-body">
+      <div class="reg-tabs">
+        <button class="reg-tab active" id="tabRegister" onclick="switchTab('register')">Đăng Ký</button>
+        <button class="reg-tab" id="tabLogin" onclick="switchTab('login')">Đăng Nhập</button>
+      </div>
+      <div class="reg-panel active" id="panelRegister">
+        <div class="reg-success" id="regSuccess">
+          <div class="reg-success-icon"><i class="fa fa-check-circle"></i></div>
+          <h3>Chào Mừng Hội Viên!</h3>
+          <p>Tài khoản của bạn đã được tạo thành công.<br/>Chúc mừng bạn trở thành thành viên Lumia.</p>
+        </div>
+        <div id="regForm">
+          <div class="reg-row">
+            <div class="reg-form-group"><label>Họ <span class="req">*</span></label><div class="reg-input-icon"><i class="fa fa-user"></i><input class="reg-input" id="reg-lastname" type="text" placeholder="Nguyễn" /></div></div>
+            <div class="reg-form-group"><label>Tên <span class="req">*</span></label><div class="reg-input-icon"><i class="fa fa-user"></i><input class="reg-input" id="reg-firstname" type="text" placeholder="Lan" /></div></div>
+          </div>
+          <div class="reg-form-group"><label>Email <span class="req">*</span></label><div class="reg-input-icon"><i class="fa fa-envelope"></i><input class="reg-input" id="reg-email" type="email" placeholder="example@email.com" /></div></div>
+          <div class="reg-form-group"><label>Số Điện Thoại</label><div class="reg-input-icon"><i class="fa fa-phone"></i><input class="reg-input" id="reg-phone" type="tel" placeholder="0901 234 567" /></div></div>
+          <div class="reg-row">
+            <div class="reg-form-group"><label>Mật Khẩu <span class="req">*</span></label><div class="reg-input-icon"><i class="fa fa-lock"></i><input class="reg-input" id="reg-password" type="password" placeholder="Tối thiểu 8 ký tự" /></div></div>
+            <div class="reg-form-group"><label>Xác Nhận Mật Khẩu <span class="req">*</span></label><div class="reg-input-icon"><i class="fa fa-lock"></i><input class="reg-input" id="reg-confirm" type="password" placeholder="Nhập lại mật khẩu" /></div></div>
+          </div>
+          <div class="reg-form-group"><label>Ngày Sinh (tùy chọn — nhận quà sinh nhật)</label><div class="reg-input-icon"><i class="fa fa-birthday-cake"></i><input class="reg-input" id="reg-dob" type="date" /></div></div>
+          <div class="reg-agree"><input type="checkbox" id="reg-agree" /><label for="reg-agree">Tôi đồng ý với <a href="#">Điều Khoản Dịch Vụ</a> và <a href="#">Chính Sách Bảo Mật</a> của Lumia.</label></div>
+          <button class="reg-submit" onclick="submitRegister()"><i class="fa fa-gem"></i> &nbsp;Tạo Tài Khoản Lumia</button>
+          <div class="reg-perks">
+            <div class="reg-perk"><i class="fa fa-tag"></i> Ưu đãi thành viên</div>
+            <div class="reg-perk"><i class="fa fa-birthday-cake"></i> Quà sinh nhật</div>
+            <div class="reg-perk"><i class="fa fa-truck"></i> Giao hàng ưu tiên</div>
+            <div class="reg-perk"><i class="fa fa-history"></i> Lịch sử mua hàng</div>
+          </div>
+        </div>
+      </div>
+      <div class="reg-panel" id="panelLogin">
+        <div class="reg-form-group"><label>Email <span class="req">*</span></label><div class="reg-input-icon"><i class="fa fa-envelope"></i><input class="reg-input" id="login-email" type="email" placeholder="example@email.com" /></div></div>
+        <div class="reg-form-group"><label>Mật Khẩu <span class="req">*</span></label><div class="reg-input-icon"><i class="fa fa-lock"></i><input class="reg-input" id="login-password" type="password" placeholder="Nhập mật khẩu" /></div></div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:20px;"><a href="#" style="font-size:0.72rem;color:var(--gold-dark,#b8956a);text-decoration:none;letter-spacing:0.06em;">Quên mật khẩu?</a></div>
+        <button class="reg-submit" onclick="submitLogin()"><i class="fa fa-sign-in-alt"></i> &nbsp;Đăng Nhập</button>
+        <div class="reg-divider">hoặc</div>
+        <button onclick="switchTab('register')" class="reg-btn-outline">Tạo tài khoản mới</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="scripts/auth.js"></script>
+</body>
+</html>
